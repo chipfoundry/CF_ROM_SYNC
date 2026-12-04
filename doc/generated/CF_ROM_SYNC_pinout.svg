@@ -1,22 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="506" height="250" viewBox="0 0 506 250">
+<svg xmlns="http://www.w3.org/2000/svg" width="506" height="236" viewBox="0 0 506 236">
 <rect width="100%" height="100%" fill="white"/>
 <text x="253" y="22" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="bold" fill="#111">CF_ROM_SYNC</text>
-<rect x="148" y="48" width="210" height="130" fill="#f7f7f7" stroke="#222" stroke-width="1.5"/>
-<text x="253" y="118" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#333">CF_ROM_SYNC</text>
+<rect x="148" y="48" width="210" height="86" fill="#f7f7f7" stroke="#222" stroke-width="1.5"/>
+<text x="253" y="96" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#333">CF_ROM_SYNC</text>
 <line x1="148" y1="69" x2="130" y2="69" stroke="#222" stroke-width="1.25"/>
+<polygon points="141.5,69 136.5,66.5 136.5,71.5" fill="#222"/>
 <text x="124" y="73" text-anchor="end" font-family="Menlo, Consolas, monospace" font-size="11" fill="#111">A[9:0]</text>
 <line x1="148" y1="91" x2="130" y2="91" stroke="#222" stroke-width="1.25"/>
+<polygon points="141.5,91 136.5,88.5 136.5,93.5" fill="#222"/>
 <text x="124" y="95" text-anchor="end" font-family="Menlo, Consolas, monospace" font-size="11" fill="#111">EN</text>
 <line x1="148" y1="113" x2="130" y2="113" stroke="#222" stroke-width="1.25"/>
+<polygon points="141.5,113 136.5,110.5 136.5,115.5" fill="#222"/>
 <text x="124" y="117" text-anchor="end" font-family="Menlo, Consolas, monospace" font-size="11" fill="#111">CLK</text>
-<line x1="148" y1="135" x2="130" y2="135" stroke="#222" stroke-width="1.25"/>
-<text x="124" y="139" text-anchor="end" font-family="Menlo, Consolas, monospace" font-size="11" fill="#111">RST</text>
-<line x1="148" y1="157" x2="130" y2="157" stroke="#222" stroke-width="1.25"/>
-<text x="124" y="161" text-anchor="end" font-family="Menlo, Consolas, monospace" font-size="11" fill="#111">OE</text>
+<line x1="358" y1="69" x2="376" y2="69" stroke="#222" stroke-width="1.25"/>
+<polygon points="364.5,69 369.5,66.5 369.5,71.5" fill="#222"/>
+<text x="382" y="73" text-anchor="start" font-family="Menlo, Consolas, monospace" font-size="11" fill="#111">RST</text>
+<line x1="358" y1="91" x2="376" y2="91" stroke="#222" stroke-width="1.25"/>
+<polygon points="364.5,91 369.5,88.5 369.5,93.5" fill="#222"/>
+<text x="382" y="95" text-anchor="start" font-family="Menlo, Consolas, monospace" font-size="11" fill="#111">OE</text>
 <line x1="358" y1="113" x2="376" y2="113" stroke="#222" stroke-width="1.25"/>
+<polygon points="369.5,113 364.5,110.5 364.5,115.5" fill="#222"/>
 <text x="382" y="117" text-anchor="start" font-family="Menlo, Consolas, monospace" font-size="11" fill="#111">DO[7:0]</text>
-<line x1="160" y1="178" x2="160" y2="192" stroke="#222" stroke-width="1.25"/>
-<text x="160" y="206" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="10" fill="#111">vpwr</text>
-<line x1="346" y1="178" x2="346" y2="192" stroke="#222" stroke-width="1.25"/>
-<text x="346" y="206" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="10" fill="#111">vgnd</text>
+<line x1="160" y1="134" x2="160" y2="148" stroke="#222" stroke-width="1.25"/>
+<text x="160" y="162" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="10" fill="#111">vpwr</text>
+<line x1="346" y1="134" x2="346" y2="148" stroke="#222" stroke-width="1.25"/>
+<text x="346" y="162" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="10" fill="#111">vgnd</text>
+<rect x="28" y="196" width="10" height="8" fill="#f7f7f7" stroke="#222" stroke-width="1"/>
+<polygon points="25.5,200 20.5,197.5 20.5,202.5" fill="#222"/>
+<text x="54" y="204" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#333">input</text>
+<rect x="109" y="196" width="10" height="8" fill="#f7f7f7" stroke="#222" stroke-width="1"/>
+<polygon points="128.5,200 123.5,197.5 123.5,202.5" fill="#222"/>
+<text x="135" y="204" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#333">output</text>
+<rect x="196.2" y="196" width="10" height="8" fill="#f7f7f7" stroke="#222" stroke-width="1"/>
+<polygon points="188.7,200 193.7,197.5 193.7,202.5" fill="#222"/>
+<polygon points="215.7,200 210.7,197.5 210.7,202.5" fill="#222"/>
+<text x="222.2" y="204" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#333">inout</text>
 </svg>
