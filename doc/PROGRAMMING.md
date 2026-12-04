@@ -113,9 +113,9 @@ no instance. `cf push --dry-run` lists the `rom/` files it would upload.
 at `--git-ref` on GitHub, not your local files. Commit and push `rom/` to that
 branch first. An image that exists only on your disk is reported as missing.
 
-`cf push --remote` and `cf push --https` do not upload `rom/` yet. When the
-project has images they stop with an error rather than upload a design without
-them. Use the default `cf push`, which uploads over SFTP.
+`cf push --https` uploads `rom/` with the design. `cf push --remote` builds from
+the commit on GitHub, so commit and push `rom/` first. It stops when an image is
+untracked, modified, or deleted.
 
 ## Simulation
 
