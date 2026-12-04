@@ -113,3 +113,12 @@ its image in `rom/`, and `cf push` uploads `rom/` with the design. See
   model. P&R uses the wrap LEF (`vpwr` / `vgnd` only).
 - This drop is the 1K×8 macro. Larger catalog densities are not in this
   package.
+
+## IP model
+
+Public `layout/gds` is the abstract (boundary, pins, fill-exclude covers). The full geometry is in the vault and substituted at tapeout. Tagged cells `CF_ROM_SYNC__<tag>` map to `rom/CF_ROM_SYNC__<tag>.rom` in the transfer; they don't need separate vault manifest entries.
+
+Read before changing the IP:
+- `chipignite-ip/chipfoundry-ip-packager/REQUIREMENTS.md` and `RELEASE.md`
+- `chipignite-platform/tapeout-tools/docs/foundry-delivery/commercial-ip-merge.md`
+- `chipignite-platform/tapeout-tools/docs/infineon-ip-packager/SROM_PROGRAM.md`
