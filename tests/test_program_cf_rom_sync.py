@@ -239,6 +239,28 @@ class TaggedInstancesTest(unittest.TestCase):
             self.assertEqual(top.name, "CF_ROM_SYNC__boot")
             self.assertEqual([i.cell.name for i in top.each_inst()], ["CF_ROM_SYNC_core__boot"])
 
+    def test_outputs_into_a_missing_directory_are_created(self):
+        # The documented commands write into build/, which a new checkout lacks.
+        with tempfile.TemporaryDirectory() as tmp:
+            result = run_script(
+                self.image(tmp),
+                "--tag",
+                "boot",
+                "--sim",
+                Path(tmp) / "build" / "CF_ROM_SYNC__boot_sim.v",
+                "--lvs",
+                Path(tmp) / "build" / "CF_ROM_SYNC__boot_lvs.v",
+                "--image-out",
+                Path(tmp) / "build" / "CF_ROM_SYNC__boot.rom",
+                "--variant-dir",
+                Path(tmp) / "build" / "boot",
+                "--submit",
+                Path(tmp) / ".",
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue((Path(tmp) / "build" / "CF_ROM_SYNC__boot_sim.v").is_file())
+            self.assertTrue((Path(tmp) / "rom" / "CF_ROM_SYNC__boot.rom").is_file())
+
     def test_variant_dir_without_a_tag_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
             result = run_script(self.image(tmp), "--variant-dir", Path(tmp) / "v")

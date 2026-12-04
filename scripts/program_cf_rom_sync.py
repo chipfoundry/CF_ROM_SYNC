@@ -47,6 +47,13 @@ GDS_STRNAME = 0x0606
 GDS_SNAME = 0x1206
 
 
+def write_text(path, text):
+    """Write a file, creating its parent directories (the docs use build/)."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+
+
 def check_tag(tag):
     if tag is not None and not TAG.match(tag):
         raise SystemExit(
@@ -341,13 +348,13 @@ def main(argv=None):
     digest = image_sha256(data)
     print("bytes %d sha256 %s" % (len(data), digest))
     if args.sim:
-        Path(args.sim).write_text(emit_sim(data, tag))
+        write_text(args.sim, emit_sim(data, tag))
         print("wrote %s" % args.sim)
     if args.lvs:
-        Path(args.lvs).write_text(emit_lvs(data, tag))
+        write_text(args.lvs, emit_lvs(data, tag))
         print("wrote %s" % args.lvs)
     if args.image_out:
-        Path(args.image_out).write_text(normalized_image(data))
+        write_text(args.image_out, normalized_image(data))
         print("wrote %s" % args.image_out)
     if args.variant_dir:
         for target in write_variant(args.variant_dir, tag):
