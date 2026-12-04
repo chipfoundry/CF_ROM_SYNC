@@ -98,6 +98,10 @@ is part of the cell names and the image file, `CF_ROM_SYNC__boot` and
 views. See "Several ROMs in one design" in
 [doc/PROGRAMMING.md](doc/PROGRAMMING.md).
 
+Before submitting, `cf precheck` checks that every `CF_ROM_SYNC` instance has
+its image in `rom/`, and `cf push` uploads `rom/` with the design. See
+[Check and push the design](doc/PROGRAMMING.md#check-and-push-the-design).
+
 ## Limitations and Open Issues
 
 - Verilog in `hdl/gl/CF_ROM_SYNC.v` is a structural wrap around an empty

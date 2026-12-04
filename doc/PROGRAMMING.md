@@ -89,9 +89,33 @@ that is not exactly one of the forms above, such as a copy renamed
 `CF_ROM_SYNC_core$1`, stops the transfer because it cannot be matched to an
 image.
 
-The transfer also stops when an image file named like `rom/CF_ROM_SYNC__x.rom`
-has no cell using it, which usually means a tag was renamed in the layout but
-not in `rom/`. Remove the file, or ask ChipFoundry to allow unused images.
+`cf precheck` and the transfer both stop when an image file named like
+`rom/CF_ROM_SYNC__x.rom` has no cell using it, which usually means a tag was
+renamed in the layout but not in `rom/`. Rename the file to match the instance's
+tag, or remove it.
+
+## Check and push the design
+
+Put each image in your project's `rom/` folder, next to the `.sha256` file if you
+have one, and then run these from the project:
+
+```bash
+cf precheck          # local checks, including the ROM Image check
+cf push              # SFTP upload, including rom/
+```
+
+The ROM Image check reads the cell names in `gds/user_project_wrapper.gds` and
+compares them with `rom/`. It fails when an instance has no image, for example
+`CF_ROM_SYNC__boot` without `rom/CF_ROM_SYNC__boot.rom`, and when an image has
+no instance. `cf push --dry-run` lists the `rom/` files it would upload.
+
+`cf precheck --remote` runs the checks on the platform against the repository
+at `--git-ref` on GitHub, not your local files. Commit and push `rom/` to that
+branch first. An image that exists only on your disk is reported as missing.
+
+`cf push --remote` and `cf push --https` do not upload `rom/` yet. When the
+project has images they stop with an error rather than upload a design without
+them. Use the default `cf push`, which uploads over SFTP.
 
 ## Simulation
 
