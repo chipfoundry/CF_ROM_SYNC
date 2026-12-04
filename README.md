@@ -88,9 +88,19 @@ python3 scripts/program_cf_rom_sync.py image.hex \
   --image-out build/CF_ROM_SYNC.rom
 ```
 
-Submit `CF_ROM_SYNC.rom` with the design. Place and route still uses
-`hdl/gl/CF_ROM_SYNC.v`. Do not add the simulation file to OpenLane
-`VERILOG_FILES`.
+Commit `CF_ROM_SYNC.rom` to your project as `rom/CF_ROM_SYNC.rom`. Place and
+route still uses `hdl/gl/CF_ROM_SYNC.v`. Do not add the simulation file to
+OpenLane `VERILOG_FILES`.
+
+A design with more than one image gives each ROM a tag (`--tag boot`). The tag
+is part of the cell names and the image file, `CF_ROM_SYNC__boot` and
+`rom/CF_ROM_SYNC__boot.rom`, and `--variant-dir` writes the matching layout
+views. See "Several ROMs in one design" in
+[doc/PROGRAMMING.md](doc/PROGRAMMING.md).
+
+Before submitting, `cf precheck` checks that every `CF_ROM_SYNC` instance has
+its image in `rom/`, and `cf push` uploads `rom/` with the design. See
+[Check and push the design](doc/PROGRAMMING.md#check-and-push-the-design).
 
 ## Limitations and Open Issues
 

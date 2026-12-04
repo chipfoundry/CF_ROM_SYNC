@@ -38,9 +38,84 @@ python3 scripts/program_cf_rom_sync.py image.hex \
 
 The script prints the SHA-256 of the 1024 bytes. The same digest is
 written at the top of both Verilog files. `CF_ROM_SYNC.rom` is the
-normalized image: one lowercase byte per line, address 0 first. Submit
-that file and the SHA-256 with the design. ChipFoundry programs the
-protected leaf from that image when the full geometry is merged.
+normalized image: one lowercase byte per line, address 0 first. Commit
+that file to your project as `rom/CF_ROM_SYNC.rom`, or let the script place
+it with the digest beside it:
+
+```bash
+python3 scripts/program_cf_rom_sync.py image.hex --submit .
+```
+
+This writes `rom/CF_ROM_SYNC.rom` and `rom/CF_ROM_SYNC.rom.sha256` (the first
+field of the line is compared). ChipFoundry programs the protected leaf from
+that image when the full geometry is merged, then fills the programmed layout,
+so the fill always matches your image. The transfer stops if the design
+instantiates `CF_ROM_SYNC` and its image is missing, or if the digest does not
+match.
+
+## Several ROMs in one design
+
+Each image needs its own `CF_ROM_SYNC`, because the image is part of the
+mask. Give every image a tag of 1 to 16 lowercase letters or digits. The tag
+is part of the cell names and of the image file name:
+
+| Tag | Wrap cell | Leaf cell | Image |
+| --- | --- | --- | --- |
+| none | `CF_ROM_SYNC` | `CF_ROM_SYNC_core` | `rom/CF_ROM_SYNC.rom` |
+| `boot` | `CF_ROM_SYNC__boot` | `CF_ROM_SYNC_core__boot` | `rom/CF_ROM_SYNC__boot.rom` |
+| `data1` | `CF_ROM_SYNC__data1` | `CF_ROM_SYNC_core__data1` | `rom/CF_ROM_SYNC__data1.rom` |
+
+Layout files keep no instance names, so the cell name is the only thing that
+tells ChipFoundry which image belongs to which ROM. The tag must appear on both
+the wrap and its leaf. Two instances of the same tagged wrap share one image.
+An untagged `CF_ROM_SYNC` and tagged ones can be mixed.
+
+Generate each ROM from its own image. `--variant-dir` writes the LEF, GDS,
+gate netlist, and timing views with the tagged names, which are the files to
+give place and route for that ROM:
+
+```bash
+python3 scripts/program_cf_rom_sync.py boot.hex --tag boot \
+  --sim build/CF_ROM_SYNC__boot_sim.v \
+  --lvs build/CF_ROM_SYNC__boot_lvs.v \
+  --variant-dir build/boot \
+  --submit .
+```
+
+Instantiate the tagged module (`CF_ROM_SYNC__boot`) in your design and register
+`build/boot/lef/CF_ROM_SYNC__boot.lef`, its GDS, and its netlist where you
+register `CF_ROM_SYNC` for a single ROM. Do not rename cells by hand. A name
+that is not exactly one of the forms above, such as a copy renamed
+`CF_ROM_SYNC_core$1`, stops the transfer because it cannot be matched to an
+image.
+
+`cf precheck` and the transfer both stop when an image file named like
+`rom/CF_ROM_SYNC__x.rom` has no cell using it, which usually means a tag was
+renamed in the layout but not in `rom/`. Rename the file to match the instance's
+tag, or remove it.
+
+## Check and push the design
+
+Put each image in your project's `rom/` folder, next to the `.sha256` file if you
+have one, and then run these from the project:
+
+```bash
+cf precheck          # local checks, including the ROM Image check
+cf push              # SFTP upload, including rom/
+```
+
+The ROM Image check reads the cell names in `gds/user_project_wrapper.gds` and
+compares them with `rom/`. It fails when an instance has no image, for example
+`CF_ROM_SYNC__boot` without `rom/CF_ROM_SYNC__boot.rom`, and when an image has
+no instance. `cf push --dry-run` lists the `rom/` files it would upload.
+
+`cf precheck --remote` runs the checks on the platform against the repository
+at `--git-ref` on GitHub, not your local files. Commit and push `rom/` to that
+branch first. An image that exists only on your disk is reported as missing.
+
+`cf push --https` uploads `rom/` with the design. `cf push --remote` builds from
+the commit on GitHub, so commit and push `rom/` first. It stops when an image is
+untracked, modified, or deleted.
 
 ## Simulation
 
