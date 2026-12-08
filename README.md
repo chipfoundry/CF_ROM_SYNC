@@ -22,7 +22,7 @@ tied inside the wrap.
 
 ```bash
 pip install cf-ipm
-ipm install CF_ROM_SYNC --version 0.2.5
+ipm install CF_ROM_SYNC --version 0.2.8
 ```
 
 Use `hdl/gl/CF_ROM_SYNC.v` as the customer blackbox, `layout/lef/CF_ROM_SYNC.lef`
@@ -31,6 +31,7 @@ public wrap. `CF_ROM_SYNC_core` is the ROM leaf (empty Verilog, pin-only
 abstract). ChipFoundry substitutes vault GDS into `CF_ROM_SYNC_core` at tapeout.
 0.2.4 adds wafflefill in the leaf GDS so pre-merge density passes, and adds the met3 waffleDrop cover. WaffleDrop still keeps chip fill out of the block.
 0.2.5 brings `DO` and `A` out through the halo. The LEF port is the outer 6.9 µm of each stem; the rest of the stem is obstruction.
+0.2.8 removes the met3, met4 and met5 wafflefill and the met3 waffleDrop from the abstract: the met3 metal is hidden, so no met3-5 fill or drop is shipped. It also keeps the met2 halo obstruction 0.14 µm from every met2 pin, so the ten address pins no longer short through the halo, and leaves no met2 narrower than 0.14 µm (no m2.1 violations in the wrapper).
 P&R uses the wrap LEF (`vpwr` / `vgnd` for chip PDN). Liberty in `timing/lib/`
 is rewritten onto the wrap cell.
 
